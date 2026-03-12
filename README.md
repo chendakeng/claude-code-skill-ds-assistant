@@ -23,17 +23,33 @@ Skill content is sourced directly from [Positron](https://github.com/posit-dev/p
 
 ## Installation
 
-Add to your Claude Code config (`.claude/settings.json` or equivalent):
+### Claude Code (humans)
 
-```json
-{
-  "skills": [
-    "https://github.com/chendakeng/claude-code-skill-ds-assistant/tree/main/skills/ds-assistant"
-  ]
-}
+Register this repo as a plugin marketplace and install the skill:
+
+```
+/plugin marketplace add chendakeng/claude-code-skill-ds-assistant
+/plugin install ds-assistant@claude-code-skill-ds-assistant
 ```
 
-Or copy `skills/ds-assistant/` into `~/.claude/skills/`.
+Once installed, the skill activates automatically whenever you work on R or Python data science tasks — no explicit invocation needed.
+
+### Claude Code (AI agents)
+
+Ask your agent:
+
+> Install the ds-assistant skill from https://github.com/chendakeng/claude-code-skill-ds-assistant
+
+The agent will register the marketplace and install the skill for you.
+
+### Manual install
+
+Copy `skills/ds-assistant/` into `~/.claude/skills/`:
+
+```bash
+git clone https://github.com/chendakeng/claude-code-skill-ds-assistant.git
+cp -r claude-code-skill-ds-assistant/skills/ds-assistant ~/.claude/skills/
+```
 
 ## License
 
